@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Basket BD</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5faf5;
+    color: #263b2d;
+    line-height: 1.6;
+}
+
+header {
+    background: #176b45;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.hero {
+    background: linear-gradient(
+        rgba(10, 65, 35, .8),
+        rgba(10, 65, 35, .8)
+    ),
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400")
+    center/cover;
+
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: #f3b544;
+    color: #263b2d;
+    padding: 12px 25px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+section {
+    padding: 60px 7%;
+}
+
+h2 {
+    color: #176b45;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 750px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    color: #176b45;
+    margin-bottom: 12px;
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.soft {
+    background: #e9f5e9;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+    gap: 15px;
+}
+
+.value {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.price {
+    color: #176b45;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ORDER FORM */
+
+.order-container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000015;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.order-container button {
+    width: 100%;
+}
+
+#result {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: #e4f6e7;
+    border-radius: 8px;
+    color: #14552c;
+}
+
+footer {
+    background: #104b34;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">🍎 Fresh Basket BD</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#vision">Vision</a>
+        <a href="#strategy">Strategies</a>
+        <a href="#values">Core Values</a>
+        <a href="#products">Products</a>
+        <a href="#order">Order Now</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <h1>Welcome to Fresh Basket BD</h1>
+
+    <p>
+        Fresh Fruits, Fresh Vegetables,
+        Healthy Life!
+    </p>
+
+    <p>
+        Quality products at affordable prices
+        with convenient home delivery.
+    </p>
+
+    <a href="#products" class="btn">Explore Products</a>
+    <a href="#order" class="btn">Order Now</a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Our Business</h2>
+
+    <p class="intro">
+        Fresh Basket BD is an online grocery and
+        fresh food delivery business located in
+        Barishal, Bangladesh.
+
+        Our goal is to provide fresh fruits,
+        vegetables and local food products to
+        customers at reasonable prices.
+
+        We also aim to support local farmers
+        and make shopping easier through
+        digital technology.
+    </p>
+</section>
+
+<!-- VISION AND MISSION -->
+<section class="soft" id="vision">
+
+    <h2>Our Vision & Mission</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌱 Our Vision</h3>
+
+            <p>
+                To become one of the most trusted
+                online fresh food and grocery
+                platforms in Bangladesh by
+                providing quality products and
+                convenient delivery services.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Our Mission</h3>
+
+            <ul>
+                <li>Provide fresh and healthy food.</li>
+                <li>Make online shopping easy.</li>
+                <li>Support local farmers.</li>
+                <li>Ensure customer satisfaction.</li>
+                <li>Offer affordable prices.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- STRATEGIES -->
+<section id="strategy">
+
+    <h2>Our Business Strategies</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>1. Digital Marketing</h3>
+            <p>
+                Promote products through Facebook
+                and social media.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>2. Quality Assurance</h3>
+            <p>
+                Ensure fresh and quality products
+                for every customer.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>3. Customer Service</h3>
+            <p>
+                Provide friendly and fast
+                customer support.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>4. Affordable Pricing</h3>
+            <p>
+                Offer competitive prices
+                and special discounts.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>5. Fast Delivery</h3>
+            <p>
+                Deliver customer orders
+                within the agreed time.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>6. Farmer Partnerships</h3>
+            <p>
+                Build strong relationships
+                with local farmers.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="soft" id="values">
+
+    <h2>Our Core Values</h2>
+
+    <div class="values">
+
+        <div class="value">⭐ Quality</div>
+        <div class="value">🤝 Honesty</div>
+        <div class="value">💚 Customer Satisfaction</div>
+        <div class="value">🌍 Responsibility</div>
+        <div class="value">💡 Innovation</div>
+        <div class="value">❤️ Trust</div>
+
+    </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives">
+
+    <h2>Our Business Objectives</h2>
+
+    <div class="card">
+
+        <ol>
+            <li>Establish a trusted online grocery brand.</li>
+            <li>Attract 1,000 customers during the first year.</li>
+            <li>Provide fresh products at reasonable prices.</li>
+            <li>Achieve high customer satisfaction.</li>
+            <li>Build partnerships with local farmers.</li>
+            <li>Expand delivery services to other areas.</li>
+        </ol>
+
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="soft" id="products">
+
+    <h2>Our Products</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600"
+                 alt="Fresh fruits">
+
+            <h3>Fresh Fruits</h3>
+
+            <p>Seasonal fresh fruits.</p>
+
+            <div class="price">৳350 / Basket</div>
+
+            <button class="btn"
+                onclick="chooseProduct('Fruit Basket')">
+                Order Now
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600"
+                 alt="Fresh vegetables">
+
+            <h3>Fresh Vegetables</h3>
+
+            <p>Healthy everyday vegetables.</p>
+
+            <div class="price">৳250 / Pack</div>
+
+            <button class="btn"
+                onclick="chooseProduct('Vegetables Pack')">
+                Order Now
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600"
+                 alt="Local food">
+
+            <h3>Local Food Products</h3>
+
+            <p>Selected local food products.</p>
+
+            <div class="price">৳400 / Pack</div>
+
+            <button class="btn"
+                onclick="chooseProduct('Local Food Pack')">
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ORDER OPTION -->
+<section id="order">
+
+    <h2>Place Your Order</h2>
+
+    <p class="intro">
+        Order your favourite products
+        by completing the form below.
+    </p>
+
+    <br>
+
+    <div class="order-container">
+
+        <form id="orderForm">
+
+            <label>Customer Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="phone"
+                   placeholder="01XXXXXXXXX"
+                   pattern="[0-9+() -]{8,18}" required>
+
+            <label>Select Product</label>
+
+            <select id="product" required>
+                <option value="">Choose Product</option>
+                <option value="Fruit Basket">Fruit Basket - ৳350</option>
+                <option value="Vegetables Pack">Vegetables Pack - ৳250</option>
+                <option value="Local Food Pack">Local Food Pack - ৳400</option>
+            </select>
+
+            <label>Quantity</label>
+            <input type="number" id="quantity"
+                   min="1" max="20" value="1" required>
+
+            <label>Delivery Address</label>
+            <textarea id="address"
+                      rows="3"
+                      placeholder="Enter your full address"
+                      required></textarea>
+
+            <label>Payment Method</label>
+
+            <select id="payment">
+                <option>Cash on Delivery</option>
+                <option>Mobile Banking (arranged with seller)</option>
+            </select>
+
+            <button type="submit" class="btn">
+                Submit Order
+            </button>
+
+        </form>
+
+        <div id="result" aria-live="polite"></div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="soft" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="card">
+        <p><b>Business Name:</b> Fresh Basket BD</p>
+
+        <p><b>Location:</b> Barishal, Bangladesh</p>
+
+        <p><b>Business Type:</b>
+           Online Grocery Business</p>
+
+        <p><b>Service:</b> Fresh Food Home Delivery</p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2 style="color:white">
+        Fresh Basket BD
+    </h2>
+
+    <p>
+        Freshness You Can Trust!
+    </p>
+
+    <p>
+        © 2026 Fresh Basket BD.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT FOR ORDER FORM -->
+<script>
+
+const prices = {
+    "Fruit Basket": 350,
+    "Vegetables Pack": 250,
+    "Local Food Pack": 400
+};
+
+function chooseProduct(productName) {
+
+    document.getElementById("product").value =
+        productName;
+
+    document.getElementById("order")
+        .scrollIntoView({behavior: "smooth"});
+
+}
+
+document.getElementById("orderForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let product = document.getElementById("product").value;
+    let quantity = Number(document.getElementById("quantity").value);
+    let address = document.getElementById("address").value.trim();
+    let payment = document.getElementById("payment").value;
+
+    if (!name || !phone || !product ||
+        !quantity || quantity < 1 || !address) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    let total = prices[product] * quantity;
+
+    let orderNumber = "FB-" +
+        Date.now().toString().slice(-7);
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>✅ Order Request Prepared!</h3>
+        <p><b>Order ID:</b> ${orderNumber}</p>
+        <p><b>Customer:</b> ${escapeHTML(name)}</p>
+        <p><b>Mobile:</b> ${escapeHTML(phone)}</p>
+        <p><b>Product:</b> ${product}</p>
+        <p><b>Quantity:</b> ${quantity}</p>
+        <p><b>Estimated Total:</b> ৳${total}</p>
+        <p><b>Address:</b> ${escapeHTML(address)}</p>
+        <p><b>Payment:</b> ${payment}</p>
+        <br>
+        <p>
+        This is a demonstration order.
+        It has not been sent to the business.
+        Please contact the seller to confirm it.
+        </p>
+    `;
+
+});
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+</script>
+
+</body>
+</html>
